@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Test Broders Dev Club</title>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Librerías externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff3344;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .test-section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #ff3344;
+        }
+        
+        .test-section h3 {
+            color: #ff3344;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            background: #ff3344;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #e02d3d;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .event-card h4 {
+            color: #ff3344;
+            margin-bottom: 10px;
+        }
+        
+        .event-card p {
+            margin: 5px 0;
+            color: #666;
+        }
+        
+        .event-price {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1.2em;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .modal-close:hover {
+            color: #ff3344;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff3344;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid transparent;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-color: #bee5eb;
+        }
+        
+        .user-info {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: none;
+        }
+        
+        .user-info.show {
+            display: block;
+        }
+        
+        #results {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .log-entry {
+            margin: 5px 0;
+            padding: 8px;
+            border-left: 3px solid #ff3344;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .timestamp {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-music"></i> Broders Dev Club</h1>
+            <p>Sistema de Pruebas y Diagnóstico</p>
+        </div>
+
+        <!-- Estado del Usuario -->
+        <div class="test-section">
+            <h3><i class="fas fa-user"></i> Estado del Usuario</h3>
+            <button class="btn" onclick="testLogin()">🔐 Probar Login</button>
+            <button class="btn btn-secondary" onclick="logout()">🚪 Logout</button>
+            <div id="userStatus" class="user-info">
+                <strong>Usuario:</strong> <span id="currentUser">No logueado</span>
+            </div>
+        </div>
+
+        <!-- Gestión de Eventos -->
+        <div class="test-section">
+            <h3><i class="fas fa-calendar"></i> Gestión de Eventos</h3>
+            <button class="btn" onclick="loadDefaultEvents()">📅 Cargar Eventos por Defecto</button>
+            <button class="btn btn-success" onclick="showAddEventForm()">➕ Agregar Evento</button>
+            <button class="btn btn-secondary" onclick="showEvents()">👁️ Ver Eventos</button>
+            <button class="btn btn-danger" onclick="clearEvents()">🗑️ Limpiar Eventos</button>
+            
+            <div id="eventsContainer" class="events-grid"></div>
+        </div>
+
+        <!-- Pruebas de Sistema -->
+        <div class="test-section">
+            <h3><i class="fas fa-cog"></i> Pruebas de Sistema</h3>
+            <button class="btn" onclick="testPDF()">📄 Probar PDF</button>
+            <button class="btn" onclick="testQR()">📱 Probar QR</button>
+            <button class="btn" onclick="testStorage()">💾 Probar Storage</button>
+            <button class="btn btn-danger" onclick="clearAllData()">🧹 Limpiar Todo</button>
+        </div>
+
+        <!-- Resultados -->
+        <div id="results"></div>
+    </div>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <h2><i class="fas fa-lock"></i> Login Administrador</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Usuario:</label>
+                    <input type="text" id="username" value="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña:</label>
+                    <input type="password" id="password" value="admin123" required>
+                </div>
+                <div class="alert alert-info">
+                    <strong>Credenciales por defecto:</strong> admin / admin123
+                </div>
+                <button type="submit" class="btn">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Agregar Evento -->
+    <div id="addEventModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('addEventModal')">&times;</button>
+            <h2><i class="fas fa-plus"></i> Agregar Evento</h2>
+            <form id="addEventForm" onsubmit="handleAddEvent(event)">
+                <div class="form-group">
+                    <label>Nombre del Evento:</label>
+                    <input type="text" id="eventName" required>
+                </div>
+                <div class="form-group">
+                    <label>Artista:</label>
+                    <input type="text" id="eventArtist" required>
+                </div>
+                <div class="form-group">
+                    <label>Fecha:</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Precio:</label>
+                    <input type="number" id="eventPrice" min="1" value="50" required>
+                </div>
+                <button type="submit" class="btn">
+                    <i class="fas fa-save"></i> Guardar Evento
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentUser = null;
+        let events = [];
+        
+        // Funciones de utilidad
+        function log(message, type = 'info') {
+            const results = document.getElementById('results');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.innerHTML = `
+                <span class="timestamp">[${new Date().toLocaleTimeString()}]</span>
+                <span class="message">${message}</span>
+            `;
+            results.appendChild(entry);
+            results.scrollTop = results.scrollHeight;
+        }
+        
+        function showStatus(message, type = 'info') {
+            const status = document.createElement('div');
+            status.className = `status ${type}`;
+            status.textContent = message;
+            document.body.appendChild(status);
+            
+            setTimeout(() => {
+                if (status.parentNode) {
+                    status.parentNode.removeChild(status);
+                }
+            }, 3000);
+        }
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Funciones de autenticación
+        function testLogin() {
+            openModal('loginModal');
+        }
+        
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            log(`Intentando login con: ${username} / ${password}`, 'info');
+            
+            if (username === 'admin' && password === 'admin123') {
+                currentUser = {
+                    username: 'admin',
+                    role: 'admin',
+                    name: 'Administrador'
+                };
+                
+                localStorage.setItem('broders_dev_club_user', JSON.stringify(currentUser));
+                
+                document.getElementById('currentUser').textContent = currentUser.name;
+                document.getElementById('userStatus').classList.add('show');
+                
+                closeModal('loginModal');
+                log('✅ Login exitoso', 'success');
+                showStatus('¡Login exitoso!', 'success');
+            } else {
+                log('❌ Credenciales incorrectas', 'error');
+                showStatus('Credenciales incorrectas', 'error');
+            }
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('broders_dev_club_user');
+            document.getElementById('currentUser').textContent = 'No logueado';
+            document.getElementById('userStatus').classList.remove('show');
+            log('🚪 Logout exitoso', 'info');
+            showStatus('Sesión cerrada', 'info');
+        }
+        
+        // Funciones de eventos
+        function loadDefaultEvents() {
+            const defaultEvents = [
+                {
+                    id: 'event1',
+                    name: 'Rock en el Estadio',
+                    artist: 'Los Rockeros',
+                    date: '2024-12-15',
+                    price: 80,
+                    venue: 'Estadio Nacional',
+                    image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400'
+                },
+                {
+                    id: 'event2',
+                    name: 'Noche de Jazz',
+                    artist: 'Jazz Ensemble',
+                    date: '2024-11-20',
+                    price: 120,
+                    venue: 'Teatro Municipal',
+                    image: 'https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=400'
+                },
+                {
+                    id: 'event3',
+                    name: 'Festival de Verano',
+                    artist: 'Varios Artistas',
+                    date: '2024-12-31',
+                    price: 60,
+                    venue: 'Parque de la Exposición',
+                    image: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400'
+                }
+            ];
+            
+            events = defaultEvents;
+            localStorage.setItem('broders_dev_club_events', JSON.stringify(events));
+            
+            log(`✅ ${events.length} eventos por defecto cargados`, 'success');
+            showStatus(`${events.length} eventos cargados`, 'success');
+            showEvents();
+        }
+        
+        function showEvents() {
+            const container = document.getElementById('eventsContainer');
+            
+            if (events.length === 0) {
+                container.innerHTML = '<div class="status info">No hay eventos. Haz clic en "Cargar Eventos por Defecto"</div>';
+                return;
+            }
+            
+            container.innerHTML = events.map(event => `
+                <div class="event-card">
+                    <h4>${event.name}</h4>
+                    <p><strong>Artista:</strong> ${event.artist}</p>
+                    <p><strong>Fecha:</strong> ${new Date(event.date).toLocaleDateString('es-ES')}</p>
+                    <p><strong>Lugar:</strong> ${event.venue}</p>
+                    <p class="event-price">$${event.price}</p>
+                    <button class="btn btn-danger" onclick="deleteEvent('${event.id}')">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </button>
+                </div>
+            `).join('');
+            
+            log(`📅 Mostrando ${events.length} eventos`, 'info');
+        }
+        
+        function showAddEventForm() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showStatus('Debes ser administrador para agregar eventos', 'error');
+                log('❌ Acceso denegado: No es admin', 'error');
+                return;
+            }
+            
+            openModal('addEventModal');
+        }
+        
+        function handleAddEvent(event) {
+            event.preventDefault();
+            
+            if (!currentUser || currentUser.role !== 'admin') {
+                showStatus('Debes ser administrador', 'error');
+                return;
+            }
+            
+            const newEvent = {
+                id: 'event_' + Date.now(),
+                name: document.getElementById('eventName').value,
+                artist: document.getElementById('eventArtist').value,
+                date: document.getElementById('eventDate').value,
+                price: parseInt(document.getElementById('eventPrice').value),
+                venue: 'Lugar por definir',
+                image: 'https://via.placeholder.com/400x200?text=Evento'
+            };
+            
+            events.push(newEvent);
+            localStorage.setItem('broders_dev_club_events', JSON.stringify(events));
+            
+            closeModal('addEventModal');
+            document.getElementById('addEventForm').reset();
+            
+            log(`✅ Evento "${newEvent.name}" agregado`, 'success');
+            showStatus('Evento agregado exitosamente', 'success');
+            showEvents();
+        }
+        
+        function deleteEvent(eventId) {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showStatus('Debes ser administrador', 'error');
+                return;
+            }
+            
+            if (confirm('¿Eliminar este evento?')) {
+                const eventName = events.find(e => e.id === eventId)?.name || 'Evento';
+                events = events.filter(e => e.id !== eventId);
+                localStorage.setItem('broders_dev_club_events', JSON.stringify(events));
+                
+                log(`🗑️ Evento "${eventName}" eliminado`, 'warning');
+                showStatus('Evento eliminado', 'warning');
+                showEvents();
+            }
+        }
+        
+        function clearEvents() {
+            if (confirm('¿Eliminar todos los eventos?')) {
+                events = [];
+                localStorage.removeItem('broders_dev_club_events');
+                document.getElementById('eventsContainer').innerHTML = '';
+                
+                log('🗑️ Todos los eventos eliminados', 'warning');
+                showStatus('Eventos eliminados', 'warning');
+            }
+        }
+        
+        // Funciones de prueba
+        function testPDF() {
+            log('📄 Probando generación de PDF...', 'info');
+            
+            if (!window.jspdf) {
+                log('❌ jsPDF no está disponible', 'error');
+                showStatus('Error: jsPDF no cargado', 'error');
+                return;
+            }
+            
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                doc.setFontSize(20);
+                doc.setTextColor(255, 51, 68);
+                doc.text('Broders Dev Club', 20, 20);
+                
+                doc.setFontSize(16);
+                doc.setTextColor(0, 0, 0);
+                doc.text('Entrada de Prueba', 20, 40);
+                
+                doc.setFontSize(12);
+                doc.text('Evento: Concierto de Prueba', 20, 60);
+                doc.text('Fecha: ' + new Date().toLocaleDateString('es-ES'), 20, 75);
+                doc.text('Precio: $50.00', 20, 90);
+                
+                doc.save('entrada_prueba.pdf');
+                
+                log('✅ PDF generado exitosamente', 'success');
+                showStatus('PDF descargado exitosamente', 'success');
+                
+            } catch (error) {
+                log(`❌ Error generando PDF: ${error.message}`, 'error');
+                showStatus('Error generando PDF', 'error');
+            }
+        }
+        
+        function testQR() {
+            log('📱 Probando generación de código QR...', 'info');
+            
+            if (!window.QRCode) {
+                log('❌ QRCode no está disponible', 'error');
+                showStatus('Error: QRCode no cargado', 'error');
+                return;
+            }
+            
+            try {
+                const canvas = document.createElement('canvas');
+                const qr = new QRCode(canvas, {
+                    text: 'BRODERS-TEST-' + Date.now(),
+                    width: 128,
+                    height: 128,
+                    colorDark: '#000000',
+                    colorLight: '#ffffff'
+                });
+                
+                // Mostrar QR en los resultados
+                setTimeout(() => {
+                    const results = document.getElementById('results');
+                    const qrDiv = document.createElement('div');
+                    qrDiv.className = 'log-entry success';
+                    qrDiv.innerHTML = `
+                        <span class="timestamp">[${new Date().toLocaleTimeString()}]</span>
+                        <span class="message">✅ Código QR generado:</span><br>
+                        <div style="text-align: center; margin-top: 10px;">
+                            ${canvas.outerHTML}
+                        </div>
+                    `;
+                    results.appendChild(qrDiv);
+                    results.scrollTop = results.scrollHeight;
+                }, 100);
+                
+                showStatus('Código QR generado', 'success');
+                
+            } catch (error) {
+                log(`❌ Error generando QR: ${error.message}`, 'error');
+                showStatus('Error generando QR', 'error');
+            }
+        }
+        
+        function testStorage() {
+            log('💾 Probando sistema de almacenamiento...', 'info');
+            
+            try {
+                // Probar localStorage
+                const testData = { test: 'data', timestamp: Date.now() };
+                localStorage.setItem('broders_test', JSON.stringify(testData));
+                
+                const retrieved = JSON.parse(localStorage.getItem('broders_test'));
+                
+                if (retrieved && retrieved.test === 'data') {
+                    log('✅ LocalStorage funcionando correctamente', 'success');
+                    
+                    // Mostrar información de almacenamiento
+                    const keys = Object.keys(localStorage).filter(key => key.startsWith('broders_dev_club_'));
+                    log(`📊 Claves almacenadas: ${keys.length}`, 'info');
+                    
+                    keys.forEach(key => {
+                        const size = localStorage.getItem(key).length;
+                        log(`  - ${key}: ${size} caracteres`, 'info');
+                    });
+                    
+                    showStatus('Almacenamiento funcionando', 'success');
+                } else {
+                    log('❌ Error en almacenamiento', 'error');
+                    showStatus('Error en almacenamiento', 'error');
+                }
+                
+                // Limpiar prueba
+                localStorage.removeItem('broders_test');
+                
+            } catch (error) {
+                log(`❌ Error en storage: ${error.message}`, 'error');
+                showStatus('Error en almacenamiento', 'error');
+            }
+        }
+        
+        function clearAllData() {
+            if (confirm('¿Eliminar TODOS los datos almacenados?')) {
+                const keys = Object.keys(localStorage).filter(key => key.startsWith('broders_dev_club_'));
+                keys.forEach(key => localStorage.removeItem(key));
+                
+                // Reset variables
+                currentUser = null;
+                events = [];
+                
+                // Reset UI
+                document.getElementById('currentUser').textContent = 'No logueado';
+                document.getElementById('userStatus').classList.remove('show');
+                document.getElementById('eventsContainer').innerHTML = '';
+                document.getElementById('results').innerHTML = '';
+                
+                log('🧹 Todos los datos eliminados', 'warning');
+                showStatus('Datos eliminados', 'warning');
+            }
+        }
+        
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🚀 Sistema de pruebas iniciado', 'success');
+            
+            // Cargar usuario si existe
+            const savedUser = localStorage.getItem('broders_dev_club_user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                document.getElementById('currentUser').textContent = currentUser.name;
+                document.getElementById('userStatus').classList.add('show');
+                log(`👤 Usuario cargado: ${currentUser.name}`, 'info');
+            }
+            
+            // Cargar eventos si existen
+            const savedEvents = localStorage.getItem('broders_dev_club_events');
+            if (savedEvents) {
+                events = JSON.parse(savedEvents);
+                log(`📅 ${events.length} eventos cargados`, 'info');
+                showEvents();
+            }
+            
+            // Verificar librerías
+            if (window.jspdf) {
+                log('✅ jsPDF cargado correctamente', 'success');
+            } else {
+                log('❌ jsPDF no disponible', 'error');
+            }
+            
+            if (window.QRCode) {
+                log('✅ QRCode cargado correctamente', 'success');
+            } else {
+                log('❌ QRCode no disponible', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

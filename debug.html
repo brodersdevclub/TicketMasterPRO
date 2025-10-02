@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Broders Dev Club</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            margin: 0;
+            padding: 20px;
+        }
+        .debug-panel {
+            background: #2d2d30;
+            border: 1px solid #3e3e42;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .debug-title {
+            color: #569cd6;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .success { color: #4ec9b0; }
+        .error { color: #f44747; }
+        .warning { color: #ffcc02; }
+        .info { color: #9cdcfe; }
+        button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin: 5px;
+            font-family: inherit;
+        }
+        button:hover {
+            background: #1177bb;
+        }
+        pre {
+            background: #1e1e1e;
+            border: 1px solid #3e3e42;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #569cd6;
+            background: rgba(86, 156, 214, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>🐛 Debug Panel - Broders Dev Club</h1>
+    
+    <div class="debug-panel">
+        <div class="debug-title">Estado del Sistema</div>
+        <button onclick="checkSystem()">Verificar Sistema</button>
+        <button onclick="initializeSystem()">Inicializar Sistema</button>
+        <button onclick="resetSystem()">Resetear Sistema</button>
+        <div id="systemStatus"></div>
+    </div>
+    
+    <div class="debug-panel">
+        <div class="debug-title">Almacenamiento</div>
+        <button onclick="checkStorage()">Verificar Storage</button>
+        <button onclick="createDefaultEvents()">Crear Eventos</button>
+        <button onclick="clearAllData()">Limpiar Todo</button>
+        <div id="storageStatus"></div>
+    </div>
+    
+    <div class="debug-panel">
+        <div class="debug-title">Módulos</div>
+        <button onclick="checkModules()">Verificar Módulos</button>
+        <button onclick="testLogin()">Test Login</button>
+        <button onclick="testCart()">Test Carrito</button>
+        <div id="modulesStatus"></div>
+    </div>
+    
+    <div class="debug-panel">
+        <div class="debug-title">Console Log</div>
+        <button onclick="clearLog()">Limpiar Log</button>
+        <div id="consoleLog"></div>
+    </div>
+
+    <!-- Scripts necesarios -->
+    <script src="utils/constants.js"></script>
+    <script src="utils/helpers.js"></script>
+    <script src="utils/storage.js"></script>
+    <script src="utils/notifications.js"></script>
+
+    <script>
+        // Capturar console.log
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        
+        const logContainer = document.getElementById('consoleLog');
+        
+        function addLogEntry(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.innerHTML = `<span style="color: #808080">[${new Date().toLocaleTimeString()}]</span> ${message}`;
+            logContainer.appendChild(entry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addLogEntry(args.join(' '), 'info');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addLogEntry(args.join(' '), 'error');
+        };
+        
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addLogEntry(args.join(' '), 'warning');
+        };
+        
+        function updateStatus(containerId, content) {
+            document.getElementById(containerId).innerHTML = content;
+        }
+        
+        function checkSystem() {
+            console.log('🔍 Verificando estado del sistema...');
+            
+            let html = '<h4>Estado del Sistema:</h4>';
+            
+            // Verificar dependencias básicas
+            const basicDeps = ['APP_CONFIG', 'Utils', 'storage'];
+            basicDeps.forEach(dep => {
+                const exists = window[dep];
+                html += `<div class="${exists ? 'success' : 'error'}">
+                    ${exists ? '✅' : '❌'} ${dep}: ${exists ? 'Disponible' : 'No encontrado'}
+                </div>`;
+            });
+            
+            // Verificar localStorage
+            const hasLocalStorage = typeof(Storage) !== "undefined";
+            html += `<div class="${hasLocalStorage ? 'success' : 'error'}">
+                ${hasLocalStorage ? '✅' : '❌'} LocalStorage: ${hasLocalStorage ? 'Disponible' : 'No disponible'}
+            </div>`;
+            
+            // Verificar librerías externas
+            const hasJsPDF = window.jspdf;
+            const hasQRCode = window.QRCode;
+            html += `<div class="${hasJsPDF ? 'success' : 'warning'}">
+                ${hasJsPDF ? '✅' : '⚠️'} jsPDF: ${hasJsPDF ? 'Cargado' : 'No cargado'}
+            </div>`;
+            html += `<div class="${hasQRCode ? 'success' : 'warning'}">
+                ${hasQRCode ? '✅' : '⚠️'} QRCode: ${hasQRCode ? 'Cargado' : 'No cargado'}
+            </div>`;
+            
+            updateStatus('systemStatus', html);
+        }
+        
+        function checkStorage() {
+            console.log('💾 Verificando almacenamiento...');
+            
+            let html = '<h4>Estado del Almacenamiento:</h4>';
+            
+            if (window.storage) {
+                const info = storage.getStorageInfo();
+                html += `<div class="success">✅ Storage Manager: Activo</div>`;
+                html += `<div class="info">📊 Claves: ${info.totalKeys}</div>`;
+                html += `<div class="info">📏 Tamaño: ${info.sizeInKB} KB</div>`;
+                
+                if (info.keys.length > 0) {
+                    html += '<div class="info">🔑 Claves existentes:</div>';
+                    html += '<ul>';
+                    info.keys.forEach(key => {
+                        html += `<li>${key}</li>`;
+                    });
+                    html += '</ul>';
+                }
+            } else {
+                html += `<div class="error">❌ Storage Manager: No disponible</div>`;
+            }
+            
+            // Verificar almacenamiento específico
+            if (window.eventStorage) {
+                const events = eventStorage.getAll();
+                html += `<div class="success">✅ Event Storage: ${events.length} eventos</div>`;
+            }
+            
+            if (window.cartStorage) {
+                const cartItems = cartStorage.getItems();
+                html += `<div class="success">✅ Cart Storage: ${cartItems.length} items</div>`;
+            }
+            
+            updateStatus('storageStatus', html);
+        }
+        
+        function checkModules() {
+            console.log('🧩 Verificando módulos...');
+            
+            let html = '<h4>Estado de los Módulos:</h4>';
+            
+            const modules = [
+                'auth',
+                'eventsModule',
+                'cartModule',
+                'paymentModule',
+                'navigationModule',
+                'notifications'
+            ];
+            
+            modules.forEach(module => {
+                const exists = window[module];
+                html += `<div class="${exists ? 'success' : 'error'}">
+                    ${exists ? '✅' : '❌'} ${module}: ${exists ? 'Cargado' : 'No cargado'}
+                </div>`;
+            });
+            
+            updateStatus('modulesStatus', html);
+        }
+        
+        function initializeSystem() {
+            console.log('🚀 Inicializando sistema...');
+            
+            // Verificar e inicializar almacenamiento
+            if (!window.storage) {
+                console.error('Storage no disponible');
+                return;
+            }
+            
+            // Crear eventos por defecto si no existen
+            if (window.eventStorage) {
+                const events = eventStorage.getAll();
+                if (events.length === 0) {
+                    console.log('Creando eventos por defecto...');
+                    createDefaultEvents();
+                }
+            }
+            
+            console.log('✅ Sistema inicializado');
+        }
+        
+        function createDefaultEvents() {
+            console.log('📅 Creando eventos por defecto...');
+            
+            if (window.eventStorage) {
+                const defaultEvents = eventStorage.getDefaultEvents();
+                eventStorage.save(defaultEvents);
+                console.log(`✅ ${defaultEvents.length} eventos creados`);
+                checkStorage();
+            } else {
+                console.error('❌ EventStorage no disponible');
+            }
+        }
+        
+        function resetSystem() {
+            if (confirm('¿Estás seguro de que quieres resetear todo el sistema?')) {
+                console.log('🔄 Reseteando sistema...');
+                
+                if (window.storage) {
+                    storage.clear();
+                    console.log('✅ Datos eliminados');
+                }
+                
+                setTimeout(() => {
+                    initializeSystem();
+                    checkSystem();
+                    checkStorage();
+                    checkModules();
+                }, 500);
+            }
+        }
+        
+        function clearAllData() {
+            if (confirm('¿Eliminar todos los datos?')) {
+                if (window.storage) {
+                    storage.clear();
+                    console.log('🗑️ Todos los datos eliminados');
+                    checkStorage();
+                }
+            }
+        }
+        
+        function testLogin() {
+            console.log('🔐 Probando sistema de login...');
+            
+            if (window.userStorage && window.ADMIN_CREDENTIALS) {
+                const testUser = {
+                    username: ADMIN_CREDENTIALS.username,
+                    role: 'admin',
+                    name: 'Admin Test'
+                };
+                
+                userStorage.saveUser(testUser);
+                const saved = userStorage.getCurrentUser();
+                
+                if (saved && saved.username === ADMIN_CREDENTIALS.username) {
+                    console.log('✅ Login test exitoso');
+                    userStorage.logout();
+                } else {
+                    console.error('❌ Login test falló');
+                }
+            } else {
+                console.error('❌ Componentes de login no disponibles');
+            }
+        }
+        
+        function testCart() {
+            console.log('🛒 Probando sistema de carrito...');
+            
+            if (window.cartStorage) {
+                const testItem = {
+                    id: 'test_item',
+                    eventName: 'Test Event',
+                    price: 50,
+                    quantity: 2,
+                    total: 100
+                };
+                
+                cartStorage.addItem(testItem);
+                const items = cartStorage.getItems();
+                
+                if (items.length > 0) {
+                    console.log('✅ Carrito test exitoso');
+                    cartStorage.clear();
+                } else {
+                    console.error('❌ Carrito test falló');
+                }
+            } else {
+                console.error('❌ CartStorage no disponible');
+            }
+        }
+        
+        function clearLog() {
+            logContainer.innerHTML = '';
+        }
+        
+        // Inicialización automática
+        setTimeout(() => {
+            console.log('🐛 Panel de debug cargado');
+            checkSystem();
+            checkStorage();
+            checkModules();
+        }, 500);
+    </script>
+</body>
+</html>

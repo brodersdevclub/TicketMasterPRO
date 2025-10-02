@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛒 Test Carrito - Broders Dev Club</title>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff3344;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .cart-section {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #ff3344;
+        }
+        
+        .cart-section h3 {
+            color: #ff3344;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            background: #ff3344;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #e02d3d;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .event-card h4 {
+            color: #ff3344;
+            margin-bottom: 10px;
+        }
+        
+        .event-card p {
+            margin: 5px 0;
+            color: #666;
+        }
+        
+        .event-price {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        
+        .cart-display {
+            background: #e8f5e8;
+            border: 2px solid #28a745;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .cart-empty {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+        
+        .cart-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #ff3344;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-item-info h5 {
+            color: #ff3344;
+            margin: 0 0 5px 0;
+        }
+        
+        .cart-item-info p {
+            margin: 2px 0;
+            color: #666;
+        }
+        
+        .cart-item-price {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1.1em;
+        }
+        
+        .cart-total {
+            background: #ff3344;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        .status {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .quantity-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-btn:hover {
+            background: #5a6268;
+        }
+        
+        .quantity-display {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        #debug {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-shopping-cart"></i> Test Carrito</h1>
+            <p>Prueba específica del sistema de carrito</p>
+        </div>
+
+        <!-- Estado del Carrito -->
+        <div class="cart-section">
+            <h3><i class="fas fa-shopping-cart"></i> Estado del Carrito</h3>
+            <button class="btn" onclick="showCart()">👁️ Ver Carrito</button>
+            <button class="btn btn-danger" onclick="clearCart()">🗑️ Vaciar Carrito</button>
+            <button class="btn" onclick="debugCart()">🐛 Debug Carrito</button>
+            
+            <div id="cartDisplay" class="cart-display cart-empty">
+                <h4>🛒 Carrito Vacío</h4>
+                <p>Agrega algunos eventos al carrito para verlos aquí</p>
+            </div>
+        </div>
+
+        <!-- Eventos de Prueba -->
+        <div class="cart-section">
+            <h3><i class="fas fa-calendar"></i> Eventos de Prueba</h3>
+            <button class="btn" onclick="loadTestEvents()">📅 Cargar Eventos</button>
+            
+            <div id="eventsContainer" class="events-grid"></div>
+        </div>
+
+        <!-- Debug Info -->
+        <div class="cart-section">
+            <h3><i class="fas fa-bug"></i> Información de Debug</h3>
+            <div id="debug"></div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let cart = [];
+        let events = [];
+        
+        // Funciones de debug
+        function log(message) {
+            const debug = document.getElementById('debug');
+            const timestamp = new Date().toLocaleTimeString();
+            debug.innerHTML += `[${timestamp}] ${message}<br>`;
+            debug.scrollTop = debug.scrollHeight;
+            console.log(message);
+        }
+        
+        function showStatus(message, type = 'info') {
+            const status = document.createElement('div');
+            status.className = `status ${type}`;
+            status.textContent = message;
+            document.body.appendChild(status);
+            
+            setTimeout(() => {
+                if (status.parentNode) {
+                    status.parentNode.removeChild(status);
+                }
+            }, 3000);
+        }
+        
+        // Funciones del carrito
+        function addToCart(eventId, quantity = 1) {
+            log(`🛒 Intentando agregar al carrito: ${eventId} x${quantity}`);
+            
+            const event = events.find(e => e.id === eventId);
+            if (!event) {
+                log(`❌ Evento no encontrado: ${eventId}`);
+                showStatus('Evento no encontrado', 'error');
+                return;
+            }
+            
+            // Verificar si ya existe en el carrito
+            const existingItem = cart.find(item => item.eventId === eventId);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+                existingItem.total = existingItem.price * existingItem.quantity;
+                log(`📈 Cantidad actualizada: ${existingItem.quantity}`);
+            } else {
+                const cartItem = {
+                    id: 'cart_' + Date.now(),
+                    eventId: eventId,
+                    eventName: event.name,
+                    eventArtist: event.artist,
+                    eventDate: event.date,
+                    price: event.price,
+                    quantity: quantity,
+                    total: event.price * quantity
+                };
+                
+                cart.push(cartItem);
+                log(`✅ Nuevo item agregado: ${cartItem.eventName}`);
+            }
+            
+            // Guardar en localStorage
+            localStorage.setItem('broders_cart_test', JSON.stringify(cart));
+            
+            // Actualizar UI
+            updateCartDisplay();
+            showStatus(`Agregado: ${event.name}`, 'success');
+            
+            log(`🛒 Carrito actualizado: ${cart.length} items`);
+        }
+        
+        function removeFromCart(itemId) {
+            log(`🗑️ Eliminando del carrito: ${itemId}`);
+            
+            const itemIndex = cart.findIndex(item => item.id === itemId);
+            if (itemIndex === -1) {
+                log(`❌ Item no encontrado: ${itemId}`);
+                return;
+            }
+            
+            const item = cart[itemIndex];
+            cart.splice(itemIndex, 1);
+            
+            // Guardar en localStorage
+            localStorage.setItem('broders_cart_test', JSON.stringify(cart));
+            
+            // Actualizar UI
+            updateCartDisplay();
+            showStatus(`Eliminado: ${item.eventName}`, 'info');
+            
+            log(`✅ Item eliminado: ${item.eventName}`);
+        }
+        
+        function updateQuantity(itemId, newQuantity) {
+            log(`📊 Actualizando cantidad: ${itemId} -> ${newQuantity}`);
+            
+            if (newQuantity <= 0) {
+                removeFromCart(itemId);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === itemId);
+            if (!item) {
+                log(`❌ Item no encontrado: ${itemId}`);
+                return;
+            }
+            
+            item.quantity = newQuantity;
+            item.total = item.price * newQuantity;
+            
+            // Guardar en localStorage
+            localStorage.setItem('broders_cart_test', JSON.stringify(cart));
+            
+            // Actualizar UI
+            updateCartDisplay();
+            
+            log(`✅ Cantidad actualizada: ${item.eventName} x${newQuantity}`);
+        }
+        
+        function clearCart() {
+            if (cart.length === 0) {
+                showStatus('El carrito ya está vacío', 'info');
+                return;
+            }
+            
+            if (confirm('¿Vaciar todo el carrito?')) {
+                cart = [];
+                localStorage.removeItem('broders_cart_test');
+                updateCartDisplay();
+                showStatus('Carrito vaciado', 'info');
+                log('🗑️ Carrito vaciado completamente');
+            }
+        }
+        
+        function showCart() {
+            log(`👁️ Mostrando carrito: ${cart.length} items`);
+            updateCartDisplay();
+        }
+        
+        function updateCartDisplay() {
+            const cartDisplay = document.getElementById('cartDisplay');
+            
+            if (cart.length === 0) {
+                cartDisplay.className = 'cart-display cart-empty';
+                cartDisplay.innerHTML = `
+                    <h4>🛒 Carrito Vacío</h4>
+                    <p>Agrega algunos eventos al carrito para verlos aquí</p>
+                `;
+                return;
+            }
+            
+            cartDisplay.className = 'cart-display';
+            
+            const total = cart.reduce((sum, item) => sum + item.total, 0);
+            
+            cartDisplay.innerHTML = `
+                <h4>🛒 Carrito (${cart.length} items)</h4>
+                ${cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h5>${item.eventName}</h5>
+                            <p><strong>${item.eventArtist}</strong></p>
+                            <p>Fecha: ${new Date(item.eventDate).toLocaleDateString('es-ES')}</p>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="updateQuantity('${item.id}', ${item.quantity - 1})">-</button>
+                                <div class="quantity-display">${item.quantity}</div>
+                                <button class="quantity-btn" onclick="updateQuantity('${item.id}', ${item.quantity + 1})">+</button>
+                                <span style="margin-left: 10px;">$${item.price} c/u</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="cart-item-price">$${item.total}</div>
+                            <button class="btn btn-danger" onclick="removeFromCart('${item.id}')" style="margin-top: 5px; padding: 5px 10px; font-size: 12px;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('')}
+                <div class="cart-total">
+                    Total: $${total}
+                </div>
+            `;
+            
+            log(`🛒 UI actualizada: ${cart.length} items, Total: $${total}`);
+        }
+        
+        // Funciones de eventos
+        function loadTestEvents() {
+            events = [
+                {
+                    id: 'event1',
+                    name: 'Rock en el Estadio',
+                    artist: 'Los Rockeros',
+                    date: '2024-12-15',
+                    price: 80,
+                    venue: 'Estadio Nacional'
+                },
+                {
+                    id: 'event2',
+                    name: 'Noche de Jazz',
+                    artist: 'Jazz Ensemble',
+                    date: '2024-11-20',
+                    price: 120,
+                    venue: 'Teatro Municipal'
+                },
+                {
+                    id: 'event3',
+                    name: 'Festival de Verano',
+                    artist: 'Varios Artistas',
+                    date: '2024-12-31',
+                    price: 60,
+                    venue: 'Parque de la Exposición'
+                }
+            ];
+            
+            localStorage.setItem('broders_events_test', JSON.stringify(events));
+            showEvents();
+            log(`📅 ${events.length} eventos de prueba cargados`);
+            showStatus(`${events.length} eventos cargados`, 'success');
+        }
+        
+        function showEvents() {
+            const container = document.getElementById('eventsContainer');
+            
+            if (events.length === 0) {
+                container.innerHTML = '<div class="status info">No hay eventos. Haz clic en "Cargar Eventos"</div>';
+                return;
+            }
+            
+            container.innerHTML = events.map(event => `
+                <div class="event-card">
+                    <h4>${event.name}</h4>
+                    <p><strong>Artista:</strong> ${event.artist}</p>
+                    <p><strong>Fecha:</strong> ${new Date(event.date).toLocaleDateString('es-ES')}</p>
+                    <p><strong>Lugar:</strong> ${event.venue}</p>
+                    <div class="event-price">$${event.price}</div>
+                    
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeEventQuantity('${event.id}', -1)">-</button>
+                        <div class="quantity-display" id="qty_${event.id}">1</div>
+                        <button class="quantity-btn" onclick="changeEventQuantity('${event.id}', 1)">+</button>
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="addEventToCart('${event.id}')">
+                        <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                    </button>
+                </div>
+            `).join('');
+        }
+        
+        function changeEventQuantity(eventId, change) {
+            const qtyElement = document.getElementById(`qty_${eventId}`);
+            let currentQty = parseInt(qtyElement.textContent);
+            
+            currentQty += change;
+            if (currentQty < 1) currentQty = 1;
+            if (currentQty > 10) currentQty = 10;
+            
+            qtyElement.textContent = currentQty;
+            log(`📊 Cantidad para ${eventId}: ${currentQty}`);
+        }
+        
+        function addEventToCart(eventId) {
+            const qtyElement = document.getElementById(`qty_${eventId}`);
+            const quantity = parseInt(qtyElement.textContent);
+            
+            addToCart(eventId, quantity);
+            
+            // Reset quantity to 1
+            qtyElement.textContent = '1';
+        }
+        
+        function debugCart() {
+            log('🐛 === DEBUG CARRITO ===');
+            log(`📊 Items en carrito: ${cart.length}`);
+            log(`💾 LocalStorage: ${localStorage.getItem('broders_cart_test') ? 'OK' : 'VACÍO'}`);
+            
+            cart.forEach((item, index) => {
+                log(`  ${index + 1}. ${item.eventName} x${item.quantity} = $${item.total}`);
+            });
+            
+            const total = cart.reduce((sum, item) => sum + item.total, 0);
+            log(`💰 Total: $${total}`);
+            log('🐛 === FIN DEBUG ===');
+            
+            // También mostrar en consola
+            console.log('CART DEBUG:', {
+                cart: cart,
+                localStorage: localStorage.getItem('broders_cart_test'),
+                total: total
+            });
+        }
+        
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            log('🚀 Test de carrito iniciado');
+            
+            // Cargar carrito desde localStorage
+            const savedCart = localStorage.getItem('broders_cart_test');
+            if (savedCart) {
+                try {
+                    cart = JSON.parse(savedCart);
+                    log(`💾 Carrito cargado: ${cart.length} items`);
+                } catch (error) {
+                    log(`❌ Error cargando carrito: ${error.message}`);
+                    cart = [];
+                }
+            }
+            
+            // Cargar eventos desde localStorage
+            const savedEvents = localStorage.getItem('broders_events_test');
+            if (savedEvents) {
+                try {
+                    events = JSON.parse(savedEvents);
+                    log(`📅 Eventos cargados: ${events.length} items`);
+                    showEvents();
+                } catch (error) {
+                    log(`❌ Error cargando eventos: ${error.message}`);
+                    events = [];
+                }
+            }
+            
+            // Actualizar display inicial
+            updateCartDisplay();
+            
+            log('✅ Inicialización completa');
+            showStatus('Sistema de carrito listo', 'success');
+        });
+    </script>
+</body>
+</html>

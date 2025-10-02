@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Broders Dev Club - Plataforma de Venta de Entradas</title>
+    
+    <!-- Estilos CSS Modulares -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Librerías externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Loader inicial -->
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-content">
+            <div class="spinner-large"></div>
+            <h3>Cargando Broders Dev Club...</h3>
+            <p>Preparando la mejor experiencia de compra</p>
+        </div>
+    </div>
+
+    <!-- Header Principal -->
+    <header id="mainHeader" class="main-header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-music brand-icon"></i>
+                <h1>Broders Dev Club</h1>
+            </div>
+            
+            <div class="nav-menu">
+                <div class="nav-links">
+                    <a href="#home" class="nav-link active" data-page="home">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                    <a href="#events" class="nav-link" data-page="events">
+                        <i class="fas fa-calendar-alt"></i> Eventos
+                    </a>
+                </div>
+                
+                <div class="user-section">
+                    <button id="loginBtn" class="nav-btn login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Admin Login
+                    </button>
+                    
+                    <button id="cartBtn" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i> 
+                        <span class="cart-text">Carrito</span>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </button>
+                    
+                    <div id="userInfo" class="user-info" style="display: none;">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="user-details">
+                            <span id="userName" class="user-name"></span>
+                            <span class="user-role">Administrador</span>
+                        </div>
+                        <button id="logoutBtn" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Panel de Administración -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h3><i class="fas fa-cogs"></i> Panel de Administración</h3>
+                <p>Gestiona eventos y configuraciones del sistema</p>
+            </div>
+            <div class="admin-actions">
+                <button id="addEventBtn" class="admin-btn primary">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Agregar Evento</span>
+                </button>
+                <button id="manageEventsBtn" class="admin-btn secondary">
+                    <i class="fas fa-list-ul"></i>
+                    <span>Gestionar Eventos</span>
+                </button>
+                <button id="salesReportBtn" class="admin-btn info">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Reportes de Ventas</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contenedor Principal de Páginas -->
+    <main id="mainContent" class="main-content">
+        <!-- Las páginas se cargarán dinámicamente aquí -->
+    </main>
+
+    <!-- Contenedor de Modales -->
+    <div id="modalContainer">
+        <!-- Los modales se cargarán dinámicamente aquí -->
+    </div>
+
+    <!-- Notificaciones -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-music"></i> TicketMaster Pro</h4>
+                <p>La plataforma líder en venta de entradas para eventos</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#events">Eventos</a></li>
+                    <li><a href="#about">Acerca de</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+        </div>
+            
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-envelope"></i> info@ticketmasterpro.com</p>
+                <p><i class="fas fa-phone"></i> +51 999 999 999</p>
+                <p><i class="fas fa-map-marker-alt"></i> Lima, Perú</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 TicketMaster Pro. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#privacy">Política de Privacidad</a>
+                <a href="#terms">Términos de Servicio</a>
+                <a href="#cookies">Política de Cookies</a>
+        </div>
+    </div>
+    </footer>
+
+    <!-- Scripts Modulares -->
+    <script src="utils/constants.js"></script>
+    <script src="utils/helpers.js"></script>
+    <script src="utils/storage.js"></script>
+    <script src="utils/notifications.js"></script>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/navigation.js"></script>
+    
+    <script src="js/app.js"></script>
+    <script src="js/init.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Broders Dev Club</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .info { color: #2196F3; }
+        button {
+            background: #ff3344;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #e02d3d;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Broders Dev Club</h1>
+    
+    <div class="test-section">
+        <h2>Pruebas de Funcionalidad</h2>
+        <button onclick="testLogin()">Probar Login</button>
+        <button onclick="testEvents()">Probar Eventos</button>
+        <button onclick="testStorage()">Probar Almacenamiento</button>
+        <button onclick="testAll()">Probar Todo</button>
+        <button onclick="clearStorage()">Limpiar Datos</button>
+        
+        <div id="results"></div>
+    </div>
+
+    <!-- Cargar todos los scripts necesarios -->
+    <script src="utils/constants.js"></script>
+    <script src="utils/helpers.js"></script>
+    <script src="utils/storage.js"></script>
+    <script src="utils/notifications.js"></script>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerHTML = `[${new Date().toLocaleTimeString()}] ${message}`;
+            results.appendChild(div);
+            results.scrollTop = results.scrollHeight;
+        }
+        
+        function testLogin() {
+            log('🔐 Probando sistema de login...', 'info');
+            
+            try {
+                // Verificar constantes de admin
+                if (ADMIN_CREDENTIALS && ADMIN_CREDENTIALS.username === 'admin') {
+                    log('✅ Credenciales de admin encontradas', 'success');
+                } else {
+                    log('❌ Credenciales de admin no encontradas', 'error');
+                }
+                
+                // Verificar almacenamiento de usuario
+                if (userStorage) {
+                    log('✅ Sistema de almacenamiento de usuario disponible', 'success');
+                    
+                    // Simular login
+                    const testUser = {
+                        username: 'admin',
+                        role: 'admin',
+                        name: 'Administrador Test'
+                    };
+                    
+                    userStorage.saveUser(testUser);
+                    const savedUser = userStorage.getCurrentUser();
+                    
+                    if (savedUser && savedUser.username === 'admin') {
+                        log('✅ Login simulado exitoso', 'success');
+                        userStorage.logout(); // Limpiar
+                    } else {
+                        log('❌ Error en login simulado', 'error');
+                    }
+                } else {
+                    log('❌ Sistema de almacenamiento no disponible', 'error');
+                }
+                
+            } catch (error) {
+                log(`❌ Error en test de login: ${error.message}`, 'error');
+            }
+        }
+        
+        function testEvents() {
+            log('🎪 Probando sistema de eventos...', 'info');
+            
+            try {
+                if (eventStorage) {
+                    log('✅ Sistema de almacenamiento de eventos disponible', 'success');
+                    
+                    // Obtener eventos por defecto
+                    const defaultEvents = eventStorage.getDefaultEvents();
+                    log(`📅 ${defaultEvents.length} eventos por defecto creados`, 'success');
+                    
+                    // Guardar eventos
+                    eventStorage.save(defaultEvents);
+                    
+                    // Verificar que se guardaron
+                    const savedEvents = eventStorage.getAll();
+                    if (savedEvents.length > 0) {
+                        log(`✅ ${savedEvents.length} eventos guardados correctamente`, 'success');
+                        
+                        // Mostrar primer evento
+                        const firstEvent = savedEvents[0];
+                        log(`🎵 Primer evento: "${firstEvent.name}" por ${firstEvent.artist}`, 'info');
+                    } else {
+                        log('❌ No se pudieron guardar los eventos', 'error');
+                    }
+                    
+                } else {
+                    log('❌ Sistema de eventos no disponible', 'error');
+                }
+                
+            } catch (error) {
+                log(`❌ Error en test de eventos: ${error.message}`, 'error');
+            }
+        }
+        
+        function testStorage() {
+            log('💾 Probando sistema de almacenamiento...', 'info');
+            
+            try {
+                if (storage) {
+                    log('✅ Sistema de almacenamiento principal disponible', 'success');
+                    
+                    // Probar guardar y recuperar datos
+                    const testData = { test: 'data', timestamp: Date.now() };
+                    storage.set('test_key', testData);
+                    
+                    const retrieved = storage.get('test_key');
+                    if (retrieved && retrieved.test === 'data') {
+                        log('✅ Almacenamiento funcionando correctamente', 'success');
+                        storage.remove('test_key'); // Limpiar
+                    } else {
+                        log('❌ Error en almacenamiento', 'error');
+                    }
+                    
+                    // Mostrar información de almacenamiento
+                    const info = storage.getStorageInfo();
+                    if (info) {
+                        log(`📊 Almacenamiento: ${info.totalKeys} claves, ${info.sizeInKB} KB`, 'info');
+                    }
+                    
+                } else {
+                    log('❌ Sistema de almacenamiento no disponible', 'error');
+                }
+                
+            } catch (error) {
+                log(`❌ Error en test de almacenamiento: ${error.message}`, 'error');
+            }
+        }
+        
+        function testAll() {
+            log('🚀 Ejecutando todas las pruebas...', 'info');
+            results.innerHTML = '';
+            
+            setTimeout(() => testStorage(), 100);
+            setTimeout(() => testLogin(), 500);
+            setTimeout(() => testEvents(), 1000);
+            setTimeout(() => {
+                log('🎉 Todas las pruebas completadas', 'success');
+                log('💡 Si todas las pruebas pasaron, la aplicación debería funcionar correctamente', 'info');
+            }, 1500);
+        }
+        
+        function clearStorage() {
+            if (confirm('¿Estás seguro de que quieres limpiar todos los datos?')) {
+                if (storage) {
+                    storage.clear();
+                    log('🗑️ Todos los datos han sido eliminados', 'info');
+                    log('💡 Recarga la página principal para reinicializar', 'info');
+                }
+            }
+        }
+        
+        // Ejecutar prueba automática al cargar
+        setTimeout(() => {
+            log('🎯 Página de pruebas cargada', 'success');
+            log('💡 Haz clic en "Probar Todo" para verificar el funcionamiento', 'info');
+        }, 500);
+    </script>
+</body>
+</html>
